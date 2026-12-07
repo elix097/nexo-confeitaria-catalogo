@@ -11,6 +11,26 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}button,input{font:inherit}.topnote{background:#493126;color:#f8eee2;text-align:center;padding:9px 14px;font:12px Arial,sans-serif;letter-spacing:.08em}.header{max-width:1180px;margin:auto;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:25px;letter-spacing:.03em}.brand small{display:block;font:10px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:4px}.cartbtn{border:1px solid var(--gold);background:transparent;color:var(--ink);border-radius:30px;padding:11px 16px;cursor:pointer;font:13px Arial,sans-serif}.hero{max-width:1180px;margin:0 auto;padding:14px 22px 36px;display:grid;grid-template-columns:1.02fr .98fr;gap:32px;align-items:center}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}h1{font-size:clamp(38px,5vw,64px);font-weight:400;line-height:1.04;margin:15px 0}.hero p{font:15px/1.8 Arial,sans-serif;color:var(--muted);max-width:470px}.cta{display:inline-block;margin-top:14px;padding:14px 22px;border-radius:3px;background:var(--brown);color:#fff8ef;text-decoration:none;font:12px Arial,sans-serif;letter-spacing:.08em}.heroimg{width:100%;height:390px;object-fit:cover;border-radius:48% 48% 4px 4px;box-shadow:18px 18px 0 var(--rose)}.section{max-width:1180px;margin:auto;padding:30px 22px 70px}.sectionhead{text-align:center;margin-bottom:26px}.sectionhead h2{font-size:36px;font-weight:400;margin:9px 0}.sectionhead p{font:13px Arial,sans-serif;color:var(--muted)}.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:24px 0 30px}.filter{border:1px solid var(--line);background:transparent;border-radius:30px;padding:10px 16px;color:var(--muted);cursor:pointer;font:12px Arial,sans-serif}.filter.active,.filter:hover{background:var(--brown);color:white;border-color:var(--brown)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.product{background:var(--paper);border:1px solid var(--line);padding:10px;display:flex;flex-direction:column}.product img{width:100%;height:220px;object-fit:contain;object-position:center;background:#f3e9dc;padding:5px}.productinfo{padding:14px 8px 8px;display:flex;flex-direction:column;flex:1}.tag{font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}.product h3{font-size:21px;font-weight:400;margin:7px 0}.product p{font:12px/1.6 Arial,sans-serif;color:var(--muted);margin:0 0 13px;flex:1}.productbottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.price{font-size:18px}.add{border:0;background:var(--brown);color:#fff;padding:10px 13px;cursor:pointer;font:11px Arial,sans-serif;border-radius:2px}.about{background:#eee2d4;padding:44px 22px;text-align:center}.about h2{font-size:32px;font-weight:400;margin:8px}.about p{max-width:620px;margin:12px auto 0;font:13px/1.8 Arial,sans-serif;color:var(--muted)}footer{text-align:center;padding:25px 16px;color:var(--muted);font:11px Arial,sans-serif}.demo{font:11px Arial,sans-serif;color:#8b7767;text-align:center;padding:12px;background:#f1e7da}.overlay{position:fixed;inset:0;background:#21171188;display:none;justify-content:flex-end;z-index:10}.overlay.open{display:flex}.drawer{width:min(430px,100%);height:100%;background:var(--paper);padding:22px;overflow:auto}.drawerhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.drawer h2{font-size:27px;font-weight:400;margin:0}.close{border:0;background:transparent;font-size:25px;cursor:pointer}.cartline{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font:13px Arial,sans-serif}.qty{display:flex;align-items:center;gap:9px}.qty button{border:1px solid var(--line);background:transparent;width:26px;height:26px;cursor:pointer}.qty .removeitem{width:auto;height:auto;border:0;color:#9b4b3e;text-decoration:underline;font:11px Arial,sans-serif;padding:4px;margin-left:4px}.total{display:flex;justify-content:space-between;font-size:20px;padding:20px 0}.field{display:block;margin:13px 0;font:12px Arial,sans-serif;color:var(--muted)}.field input,.field textarea{display:block;width:100%;padding:12px;border:1px solid var(--line);background:white;margin-top:6px;border-radius:2px;color:var(--ink)}.field textarea{min-height:75px;resize:vertical}.checkout{width:100%;padding:15px;background:var(--brown);color:white;border:0;cursor:pointer;font:12px Arial,sans-serif;letter-spacing:.06em}.empty{font:13px Arial,sans-serif;color:var(--muted);padding:25px 0}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:22px;padding-top:5px}.heroimg{height:270px;grid-row:1}.hero copy{grid-row:2}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.product img{height:170px}.product h3{font-size:18px}.product p{font-size:11px}.section{padding-bottom:48px}.brand{font-size:21px}}
 @media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.product img{height:145px}.productinfo{padding:10px 5px 5px}.add{padding:9px}.heroimg{height:230px}}
+
+.detail-overlay{position:fixed;inset:0;background:#211711aa;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.detail-overlay.open{display:flex}
+.detail-panel{position:relative;width:min(850px,100%);max-height:92vh;overflow:auto;background:var(--paper);padding:24px;border:1px solid var(--line);box-shadow:0 20px 70px #21171144}
+.detail-close{position:absolute;right:16px;top:12px;border:0;background:#fffaf3dd;color:var(--ink);font-size:27px;width:38px;height:38px;cursor:pointer;z-index:2}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.detail-mainimg{width:100%;height:350px;object-fit:contain;background:#f3e9dc;padding:8px}
+.detail-thumbs{display:flex;gap:9px;margin-top:10px;flex-wrap:wrap}
+.detail-thumb{width:68px;height:68px;object-fit:cover;border:1px solid var(--line);padding:3px;background:white;cursor:pointer}
+.detail-copy{padding:8px 4px}
+.detail-copy h2{font-size:32px;font-weight:400;margin:9px 0}
+.detail-copy p{font:14px/1.75 Arial,sans-serif;color:var(--muted)}
+.detail-price{font-size:23px;margin:15px 0}
+.detail-field{display:block;margin:18px 0;font:12px Arial,sans-serif;color:var(--muted)}
+.detail-field select{display:block;width:100%;padding:12px;border:1px solid var(--line);background:white;margin-top:7px;color:var(--ink)}
+.detail-note{font:11px/1.6 Arial,sans-serif;color:var(--muted);margin:12px 0}
+.detail-add{width:100%;padding:14px;background:var(--brown);color:white;border:0;cursor:pointer;font:12px Arial,sans-serif;letter-spacing:.06em}
+.product{cursor:pointer}.product .add{cursor:pointer}
+@media(max-width:650px){.detail-panel{padding:16px}.detail-layout{grid-template-columns:1fr;gap:12px}.detail-mainimg{height:245px}.detail-copy h2{font-size:27px}.detail-close{right:10px;top:8px}}
+
 </style>
 </head>
 <body>
@@ -24,7 +44,7 @@
 <section class="section" id="cardapio"><div class="sectionhead"><div class="eyebrow">Nosso cardápio</div><h2>Feitos para encantar</h2><p>Escolha seus favoritos e monte sua encomenda.</p></div>
 <div class="filters" id="filters"><button class="filter active" data-cat="Todos">Todos</button><button class="filter" data-cat="Bolos">Bolos</button><button class="filter" data-cat="Docinhos">Docinhos</button><button class="filter" data-cat="Sobremesas">Sobremesas</button><button class="filter" data-cat="Kits">Kits para festas</button></div>
 <div class="grid" id="products">
-<article class="product" data-cat="Bolos"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80" alt="Bolo de chocolate"><div class="productinfo"><span class="tag">Bolos</span><h3>Bolo de chocolate</h3><p>Massa fofinha, recheio cremoso e cobertura de chocolate.</p><div class="productbottom"><span class="price">R$ 89,00</span><button class="add" onclick="addItem('Bolo de chocolate',89)">Adicionar</button></div></div></article>
+<article class="product" data-cat="Bolos" data-gallery="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80|https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80" alt="Bolo de chocolate"><div class="productinfo"><span class="tag">Bolos</span><h3>Bolo de chocolate</h3><p>Massa fofinha, recheio cremoso e cobertura de chocolate.</p><div class="productbottom"><span class="price">R$ 89,00</span><button class="add" onclick="addItem('Bolo de chocolate',89)">Adicionar</button></div></div></article>
 <article class="product" data-cat="Bolos"><img src="https://images.unsplash.com/photo-1562444248-0d8c4f6f5f4f?auto=format&fit=crop&w=700&q=80" alt="Bolo com frutas"><div class="productinfo"><span class="tag">Bolos</span><h3>Bolo de frutas</h3><p>Delicado, com creme suave e frutas frescas.</p><div class="productbottom"><span class="price">R$ 98,00</span><button class="add" onclick="addItem('Bolo de frutas',98)">Adicionar</button></div></div></article>
 <article class="product" data-cat="Docinhos"><img src="https://images.unsplash.com/photo-1548907040-4d42a6b8b9e5?auto=format&fit=crop&w=700&q=80" alt="Docinhos de chocolate"><div class="productinfo"><span class="tag">Docinhos</span><h3>Brigadeiros gourmet</h3><p>Caixinha com 12 unidades, nos sabores clássicos.</p><div class="productbottom"><span class="price">R$ 36,00</span><button class="add" onclick="addItem('Brigadeiros gourmet (12 un.)',36)">Adicionar</button></div></div></article>
 <article class="product" data-cat="Docinhos"><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=700&q=80" alt="Cupcakes decorados"><div class="productinfo"><span class="tag">Docinhos</span><h3>Cupcakes especiais</h3><p>Unidades decoradas com cobertura cremosa.</p><div class="productbottom"><span class="price">R$ 9,00</span><button class="add" onclick="addItem('Cupcake especial',9)">Adicionar</button></div></div></article>
@@ -42,9 +62,62 @@
 </main>
 <footer>Doce & Afeto • Demonstração criada pela Nexo Digital</footer>
 <div class="demo">Demonstração: os produtos, valores e imagens são ilustrativos. O pedido será direcionado ao WhatsApp de demonstração.</div>
+
+<div class="detail-overlay" id="detailoverlay" onclick="if(event.target===this)closeDetails()">
+  <section class="detail-panel" role="dialog" aria-modal="true" aria-label="Detalhes do produto">
+    <button class="detail-close" onclick="closeDetails()" aria-label="Fechar">×</button>
+    <div class="detail-layout">
+      <div><img class="detail-mainimg" id="detailimage" src="" alt=""><div class="detail-thumbs" id="detailthumbs"></div></div>
+      <div class="detail-copy"><span class="tag" id="detailcategory"></span><h2 id="detailname"></h2><p id="detaildescription"></p><div class="detail-price" id="detailprice"></div><label class="detail-field" id="detail-size-wrap">Tamanho / porção<select id="detailsize"></select></label><p class="detail-note" id="detailnote">Valores e opções ilustrativos nesta demonstração. A disponibilidade e os preços finais podem ser personalizados pela confeitaria.</p><button class="detail-add" id="detailadd">ADICIONAR À SACOLA</button></div>
+    </div>
+  </section>
+</div>
+
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawerhead"><h2>Sua encomenda</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><div class="total"><span>Total</span><strong id="total">R$ 0,00</strong></div><label class="field">Nome<input id="customer" placeholder="Como podemos chamar você?"></label><label class="field">Data desejada<input id="date" type="date"></label><label class="field">Observações<textarea id="notes" placeholder="Conte mais detalhes da sua encomenda..."></textarea></label><button class="checkout" onclick="checkout()">CONTINUAR PELO WHATSAPP</button></aside></div>
 <script>
-const cart={};const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});document.getElementById('cartitems').addEventListener('click',e=>{const b=e.target.closest('button[data-cart-action]');if(!b)return;const name=decodeURIComponent(b.dataset.cartName);if(b.dataset.cartAction==='minus')changeQty(name,-1);else if(b.dataset.cartAction==='plus')changeQty(name,1);else if(b.dataset.cartAction==='remove')removeItem(name)});
+const cart={};
+
+document.getElementById('products').addEventListener('click',e=>{
+  if(e.target.closest('.add'))return;
+  const card=e.target.closest('.product');if(card)openDetails(card);
+});
+let activeDetail={name:'',price:0,size:'Padrão'};
+function openDetails(card){
+  const title=card.querySelector('h3')?.textContent?.trim()||'Produto';
+  const description=card.querySelector('.productinfo p')?.textContent?.trim()||'Produto preparado com carinho.';
+  const category=card.querySelector('.tag')?.textContent?.trim()||'Confeitaria';
+  const priceText=card.querySelector('.price')?.textContent||'R$ 0,00';
+  const price=Number(priceText.replace('Rconst money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});document.getElementById('cartitems').addEventListener('click',e=>{const b=e.target.closest('button[data-cart-action]');if(!b)return;const name=decodeURIComponent(b.dataset.cartName);if(b.dataset.cartAction==='minus')changeQty(name,-1);else if(b.dataset.cartAction==='plus')changeQty(name,1);else if(b.dataset.cartAction==='remove')removeItem(name)});
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.product').forEach(p=>p.style.display=b.dataset.cat==='Todos'||p.dataset.cat===b.dataset.cat?'flex':'none')}));
+function addItem(name,price){cart[name]=cart[name]||{price,qty:0};cart[name].qty++;renderCart()}
+function changeQty(name,delta){if(!cart[name])return;cart[name].qty+=delta;if(cart[name].qty<=0)delete cart[name];renderCart()}
+function removeItem(name){if(!cart[name])return;delete cart[name];renderCart()}
+function renderCart(){const el=document.getElementById('cartitems'),items=Object.entries(cart);el.innerHTML=items.length?items.map(([n,x])=>'<div class="cartline"><div><strong>'+n+'</strong><br>'+money(x.price)+'</div><div class="qty"><button type="button" data-cart-action="minus" data-cart-name="'+encodeURIComponent(n)+'" aria-label="Diminuir quantidade">−</button>'+x.qty+'<button type="button" data-cart-action="plus" data-cart-name="'+encodeURIComponent(n)+'" aria-label="Aumentar quantidade">+</button><button type="button" class="removeitem" data-cart-action="remove" data-cart-name="'+encodeURIComponent(n)+'" aria-label="Remover '+n+'">Remover</button></div></div>').join(''):'<div class="empty">Sua sacola está vazia. Escolha seus favoritos no cardápio.</div>';document.getElementById('total').textContent=money(items.reduce((a,[,x])=>a+x.price*x.qty,0));document.getElementById('cartcount').textContent=items.reduce((a,[,x])=>a+x.qty,0)}
+function openCart(){renderCart();document.getElementById('overlay').classList.add('open')}function closeCart(){document.getElementById('overlay').classList.remove('open')}
+function checkout(){const items=Object.entries(cart);if(!items.length){alert('Adicione pelo menos um produto à sacola.');return}const name=document.getElementById('customer').value.trim(),date=document.getElementById('date').value,notes=document.getElementById('notes').value.trim();let msg='Olá! Gostaria de fazer uma encomenda pela demonstração Doce & Afeto.%0A%0A';msg+='Cliente: '+(name||'Não informado')+'%0A';msg+='Data desejada: '+(date||'A combinar')+'%0A%0A';items.forEach(([n,x])=>msg+=x.qty+'x '+n+' — '+money(x.price*x.qty)+'%0A');msg+='%0ATotal ilustrativo: '+money(items.reduce((a,[,x])=>a+x.price*x.qty,0));if(notes)msg+='%0AObservações: '+notes;msg+='%0A%0A*Pedido de demonstração da Nexo Digital.*';window.open('https://wa.me/5592991952777?text='+encodeURIComponent(decodeURIComponent(msg)),'_blank')}
+</script>
+</body></html>,'').replace(/\./g,'').replace(',','.').trim())||0;
+  const main=card.querySelector('img')?.src||'';
+  const extra=(card.dataset.gallery||'').split('|').filter(Boolean);
+  const photos=[main,...extra].filter((v,i,a)=>v&&a.indexOf(v)===i);
+  document.getElementById('detailname').textContent=title;
+  document.getElementById('detaildescription').textContent=description;
+  document.getElementById('detailcategory').textContent=category;
+  document.getElementById('detailprice').textContent='A partir de '+money(price);
+  const img=document.getElementById('detailimage');img.src=photos[0]||main;img.alt=title;
+  const thumbs=document.getElementById('detailthumbs');thumbs.innerHTML='';
+  photos.forEach((src,i)=>{const b=document.createElement('button');b.type='button';b.className='detail-thumb';b.setAttribute('aria-label','Ver foto '+(i+1));const t=document.createElement('img');t.src=src;t.alt='';t.style.cssText='width:100%;height:100%;object-fit:cover';b.appendChild(t);b.addEventListener('click',()=>{img.src=src});thumbs.appendChild(b)});
+  const wrap=document.getElementById('detail-size-wrap'),select=document.getElementById('detailsize');
+  const isCake=category.toLowerCase().includes('bolo');
+  select.innerHTML=isCake?'<option value="Pequeno (aprox. 10 pessoas)">Pequeno — aprox. 10 pessoas</option><option value="Médio (aprox. 20 pessoas)">Médio — aprox. 20 pessoas</option><option value="Grande (aprox. 30 pessoas)">Grande — aprox. 30 pessoas</option>':'<option value="Porção padrão">Porção padrão</option>';
+  wrap.style.display='block';
+  activeDetail={name:title,price,size:select.value};
+  select.onchange=()=>activeDetail.size=select.value;
+  document.getElementById('detailadd').onclick=()=>{addItem(title+' — '+activeDetail.size,price);closeDetails();openCart()};
+  document.getElementById('detailoverlay').classList.add('open');
+}
+function closeDetails(){document.getElementById('detailoverlay').classList.remove('open')}
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});document.getElementById('cartitems').addEventListener('click',e=>{const b=e.target.closest('button[data-cart-action]');if(!b)return;const name=decodeURIComponent(b.dataset.cartName);if(b.dataset.cartAction==='minus')changeQty(name,-1);else if(b.dataset.cartAction==='plus')changeQty(name,1);else if(b.dataset.cartAction==='remove')removeItem(name)});
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.product').forEach(p=>p.style.display=b.dataset.cat==='Todos'||p.dataset.cat===b.dataset.cat?'flex':'none')}));
 function addItem(name,price){cart[name]=cart[name]||{price,qty:0};cart[name].qty++;renderCart()}
 function changeQty(name,delta){if(!cart[name])return;cart[name].qty+=delta;if(cart[name].qty<=0)delete cart[name];renderCart()}
