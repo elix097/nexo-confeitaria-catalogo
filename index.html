@@ -75,55 +75,158 @@
 
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawerhead"><h2>Sua encomenda</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><div class="total"><span>Total</span><strong id="total">R$ 0,00</strong></div><label class="field">Nome<input id="customer" placeholder="Como podemos chamar você?"></label><label class="field">Data desejada<input id="date" type="date"></label><label class="field">Observações<textarea id="notes" placeholder="Conte mais detalhes da sua encomenda..."></textarea></label><button class="checkout" onclick="checkout()">CONTINUAR PELO WHATSAPP</button></aside></div>
 <script>
-const cart={};
+const cart = {};
+let activeDetail = { name: "", price: 0, size: "Porção padrão" };
 
-document.getElementById('products').addEventListener('click',e=>{
-  if(e.target.closest('.add'))return;
-  const card=e.target.closest('.product');if(card)openDetails(card);
+const money = value => Number(value || 0).toLocaleString("pt-BR", {
+  style: "currency",
+  currency: "BRL"
 });
-let activeDetail={name:'',price:0,size:'Padrão'};
-function openDetails(card){
-  const title=card.querySelector('h3')?.textContent?.trim()||'Produto';
-  const description=card.querySelector('.productinfo p')?.textContent?.trim()||'Produto preparado com carinho.';
-  const category=card.querySelector('.tag')?.textContent?.trim()||'Confeitaria';
-  const priceText=card.querySelector('.price')?.textContent||'R$ 0,00';
-  const price=Number(priceText.replace('Rconst money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});document.getElementById('cartitems').addEventListener('click',e=>{const b=e.target.closest('button[data-cart-action]');if(!b)return;const name=decodeURIComponent(b.dataset.cartName);if(b.dataset.cartAction==='minus')changeQty(name,-1);else if(b.dataset.cartAction==='plus')changeQty(name,1);else if(b.dataset.cartAction==='remove')removeItem(name)});
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.product').forEach(p=>p.style.display=b.dataset.cat==='Todos'||p.dataset.cat===b.dataset.cat?'flex':'none')}));
-function addItem(name,price){cart[name]=cart[name]||{price,qty:0};cart[name].qty++;renderCart()}
-function changeQty(name,delta){if(!cart[name])return;cart[name].qty+=delta;if(cart[name].qty<=0)delete cart[name];renderCart()}
-function removeItem(name){if(!cart[name])return;delete cart[name];renderCart()}
-function renderCart(){const el=document.getElementById('cartitems'),items=Object.entries(cart);el.innerHTML=items.length?items.map(([n,x])=>'<div class="cartline"><div><strong>'+n+'</strong><br>'+money(x.price)+'</div><div class="qty"><button type="button" data-cart-action="minus" data-cart-name="'+encodeURIComponent(n)+'" aria-label="Diminuir quantidade">−</button>'+x.qty+'<button type="button" data-cart-action="plus" data-cart-name="'+encodeURIComponent(n)+'" aria-label="Aumentar quantidade">+</button><button type="button" class="removeitem" data-cart-action="remove" data-cart-name="'+encodeURIComponent(n)+'" aria-label="Remover '+n+'">Remover</button></div></div>').join(''):'<div class="empty">Sua sacola está vazia. Escolha seus favoritos no cardápio.</div>';document.getElementById('total').textContent=money(items.reduce((a,[,x])=>a+x.price*x.qty,0));document.getElementById('cartcount').textContent=items.reduce((a,[,x])=>a+x.qty,0)}
-function openCart(){renderCart();document.getElementById('overlay').classList.add('open')}function closeCart(){document.getElementById('overlay').classList.remove('open')}
-function checkout(){const items=Object.entries(cart);if(!items.length){alert('Adicione pelo menos um produto à sacola.');return}const name=document.getElementById('customer').value.trim(),date=document.getElementById('date').value,notes=document.getElementById('notes').value.trim();let msg='Olá! Gostaria de fazer uma encomenda pela demonstração Doce & Afeto.%0A%0A';msg+='Cliente: '+(name||'Não informado')+'%0A';msg+='Data desejada: '+(date||'A combinar')+'%0A%0A';items.forEach(([n,x])=>msg+=x.qty+'x '+n+' — '+money(x.price*x.qty)+'%0A');msg+='%0ATotal ilustrativo: '+money(items.reduce((a,[,x])=>a+x.price*x.qty,0));if(notes)msg+='%0AObservações: '+notes;msg+='%0A%0A*Pedido de demonstração da Nexo Digital.*';window.open('https://wa.me/5592991952777?text='+encodeURIComponent(decodeURIComponent(msg)),'_blank')}
-</script>
-</body></html>,'').replace(/\./g,'').replace(',','.').trim())||0;
-  const main=card.querySelector('img')?.src||'';
-  const extra=(card.dataset.gallery||'').split('|').filter(Boolean);
-  const photos=[main,...extra].filter((v,i,a)=>v&&a.indexOf(v)===i);
-  document.getElementById('detailname').textContent=title;
-  document.getElementById('detaildescription').textContent=description;
-  document.getElementById('detailcategory').textContent=category;
-  document.getElementById('detailprice').textContent='A partir de '+money(price);
-  const img=document.getElementById('detailimage');img.src=photos[0]||main;img.alt=title;
-  const thumbs=document.getElementById('detailthumbs');thumbs.innerHTML='';
-  photos.forEach((src,i)=>{const b=document.createElement('button');b.type='button';b.className='detail-thumb';b.setAttribute('aria-label','Ver foto '+(i+1));const t=document.createElement('img');t.src=src;t.alt='';t.style.cssText='width:100%;height:100%;object-fit:cover';b.appendChild(t);b.addEventListener('click',()=>{img.src=src});thumbs.appendChild(b)});
-  const wrap=document.getElementById('detail-size-wrap'),select=document.getElementById('detailsize');
-  const isCake=category.toLowerCase().includes('bolo');
-  select.innerHTML=isCake?'<option value="Pequeno (aprox. 10 pessoas)">Pequeno — aprox. 10 pessoas</option><option value="Médio (aprox. 20 pessoas)">Médio — aprox. 20 pessoas</option><option value="Grande (aprox. 30 pessoas)">Grande — aprox. 30 pessoas</option>':'<option value="Porção padrão">Porção padrão</option>';
-  wrap.style.display='block';
-  activeDetail={name:title,price,size:select.value};
-  select.onchange=()=>activeDetail.size=select.value;
-  document.getElementById('detailadd').onclick=()=>{addItem(title+' — '+activeDetail.size,price);closeDetails();openCart()};
-  document.getElementById('detailoverlay').classList.add('open');
+
+function openCart() {
+  renderCart();
+  document.getElementById("overlay").classList.add("open");
 }
-function closeDetails(){document.getElementById('detailoverlay').classList.remove('open')}
-const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});document.getElementById('cartitems').addEventListener('click',e=>{const b=e.target.closest('button[data-cart-action]');if(!b)return;const name=decodeURIComponent(b.dataset.cartName);if(b.dataset.cartAction==='minus')changeQty(name,-1);else if(b.dataset.cartAction==='plus')changeQty(name,1);else if(b.dataset.cartAction==='remove')removeItem(name)});
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.product').forEach(p=>p.style.display=b.dataset.cat==='Todos'||p.dataset.cat===b.dataset.cat?'flex':'none')}));
-function addItem(name,price){cart[name]=cart[name]||{price,qty:0};cart[name].qty++;renderCart()}
-function changeQty(name,delta){if(!cart[name])return;cart[name].qty+=delta;if(cart[name].qty<=0)delete cart[name];renderCart()}
-function removeItem(name){if(!cart[name])return;delete cart[name];renderCart()}
-function renderCart(){const el=document.getElementById('cartitems'),items=Object.entries(cart);el.innerHTML=items.length?items.map(([n,x])=>'<div class="cartline"><div><strong>'+n+'</strong><br>'+money(x.price)+'</div><div class="qty"><button type="button" data-cart-action="minus" data-cart-name="'+encodeURIComponent(n)+'" aria-label="Diminuir quantidade">−</button>'+x.qty+'<button type="button" data-cart-action="plus" data-cart-name="'+encodeURIComponent(n)+'" aria-label="Aumentar quantidade">+</button><button type="button" class="removeitem" data-cart-action="remove" data-cart-name="'+encodeURIComponent(n)+'" aria-label="Remover '+n+'">Remover</button></div></div>').join(''):'<div class="empty">Sua sacola está vazia. Escolha seus favoritos no cardápio.</div>';document.getElementById('total').textContent=money(items.reduce((a,[,x])=>a+x.price*x.qty,0));document.getElementById('cartcount').textContent=items.reduce((a,[,x])=>a+x.qty,0)}
-function openCart(){renderCart();document.getElementById('overlay').classList.add('open')}function closeCart(){document.getElementById('overlay').classList.remove('open')}
-function checkout(){const items=Object.entries(cart);if(!items.length){alert('Adicione pelo menos um produto à sacola.');return}const name=document.getElementById('customer').value.trim(),date=document.getElementById('date').value,notes=document.getElementById('notes').value.trim();let msg='Olá! Gostaria de fazer uma encomenda pela demonstração Doce & Afeto.%0A%0A';msg+='Cliente: '+(name||'Não informado')+'%0A';msg+='Data desejada: '+(date||'A combinar')+'%0A%0A';items.forEach(([n,x])=>msg+=x.qty+'x '+n+' — '+money(x.price*x.qty)+'%0A');msg+='%0ATotal ilustrativo: '+money(items.reduce((a,[,x])=>a+x.price*x.qty,0));if(notes)msg+='%0AObservações: '+notes;msg+='%0A%0A*Pedido de demonstração da Nexo Digital.*';window.open('https://wa.me/5592991952777?text='+encodeURIComponent(decodeURIComponent(msg)),'_blank')}
+function closeCart() {
+  document.getElementById("overlay").classList.remove("open");
+}
+function openDetails(card) {
+  const title = card.querySelector("h3")?.textContent.trim() || "Produto";
+  const description = card.querySelector(".productinfo p")?.textContent.trim() || "";
+  const category = card.dataset.cat || "Confeitaria";
+  const priceText = card.querySelector(".price")?.textContent || "R$ 0,00";
+  const price = Number(priceText.replace(/[^0-9,]/g, "").replace(",", ".")) || 0;
+  const mainImage = card.querySelector("img")?.src || "";
+  const extraImages = (card.dataset.gallery || "").split("|").filter(Boolean);
+  const photos = [...new Set([mainImage, ...extraImages].filter(Boolean))];
+
+  document.getElementById("detailname").textContent = title;
+  document.getElementById("detaildescription").textContent = description;
+  document.getElementById("detailcategory").textContent = category;
+  document.getElementById("detailprice").textContent = "A partir de " + money(price);
+
+  const main = document.getElementById("detailimage");
+  main.src = photos[0] || "";
+  main.alt = title;
+
+  const thumbs = document.getElementById("detailthumbs");
+  thumbs.replaceChildren();
+  photos.forEach((src, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "detail-thumb";
+    button.setAttribute("aria-label", "Ver foto " + (index + 1));
+    const image = document.createElement("img");
+    image.src = src;
+    image.alt = "";
+    image.style.cssText = "width:100%;height:100%;object-fit:cover";
+    button.appendChild(image);
+    button.addEventListener("click", () => { main.src = src; });
+    thumbs.appendChild(button);
+  });
+
+  const select = document.getElementById("detailsize");
+  const isCake = category.toLowerCase() === "bolos";
+  select.innerHTML = isCake
+    ? '<option value="Pequeno (aprox. 10 pessoas)">Pequeno — aprox. 10 pessoas</option><option value="Médio (aprox. 20 pessoas)">Médio — aprox. 20 pessoas</option><option value="Grande (aprox. 30 pessoas)">Grande — aprox. 30 pessoas</option>'
+    : '<option value="Porção padrão">Porção padrão</option>';
+
+  activeDetail = { name: title, price, size: select.value };
+  select.onchange = () => { activeDetail.size = select.value; };
+  document.getElementById("detailadd").onclick = () => {
+    addItem(activeDetail.name + " — " + activeDetail.size, activeDetail.price);
+    closeDetails();
+    openCart();
+  };
+
+  document.getElementById("detailoverlay").classList.add("open");
+}
+function closeDetails() {
+  document.getElementById("detailoverlay").classList.remove("open");
+}
+function addItem(name, price) {
+  if (!name || !Number.isFinite(Number(price))) return;
+  if (!cart[name]) cart[name] = { price: Number(price), qty: 0 };
+  cart[name].qty += 1;
+  renderCart();
+}
+function changeQty(name, delta) {
+  if (!cart[name]) return;
+  cart[name].qty += delta;
+  if (cart[name].qty <= 0) delete cart[name];
+  renderCart();
+}
+function removeItem(name) {
+  if (!cart[name]) return;
+  delete cart[name];
+  renderCart();
+}
+function renderCart() {
+  const container = document.getElementById("cartitems");
+  const items = Object.entries(cart);
+  container.innerHTML = items.length ? items.map(([name, item]) =>
+    '<div class="cartline"><div><strong>' + name + '</strong><br>' + money(item.price) +
+    '</div><div class="qty"><button type="button" data-cart-action="minus" data-cart-name="' +
+    encodeURIComponent(name) + '" aria-label="Diminuir quantidade">−</button>' + item.qty +
+    '<button type="button" data-cart-action="plus" data-cart-name="' + encodeURIComponent(name) +
+    '" aria-label="Aumentar quantidade">+</button><button type="button" class="removeitem" data-cart-action="remove" data-cart-name="' +
+    encodeURIComponent(name) + '">Remover</button></div></div>'
+  ).join("") : '<div class="empty">Sua sacola está vazia. Escolha seus favoritos no cardápio.</div>';
+
+  const total = items.reduce((sum, [, item]) => sum + item.price * item.qty, 0);
+  document.getElementById("total").textContent = money(total);
+  document.getElementById("cartcount").textContent =
+    items.reduce((sum, [, item]) => sum + item.qty, 0);
+}
+function checkout() {
+  const items = Object.entries(cart);
+  if (!items.length) {
+    alert("Adicione pelo menos um produto à sacola.");
+    return;
+  }
+  const customer = document.getElementById("customer").value.trim() || "Não informado";
+  const date = document.getElementById("date").value || "A combinar";
+  const notes = document.getElementById("notes").value.trim();
+  const lines = [
+    "Olá! Gostaria de fazer uma encomenda pela demonstração Doce & Afeto.",
+    "",
+    "Cliente: " + customer,
+    "Data desejada: " + date,
+    ""
+  ];
+  items.forEach(([name, item]) => {
+    lines.push(item.qty + "x " + name + " — " + money(item.price * item.qty));
+  });
+  lines.push("", "Total ilustrativo: " + money(items.reduce((sum, [, item]) => sum + item.price * item.qty, 0)));
+  if (notes) lines.push("Observações: " + notes);
+  lines.push("", "Pedido de demonstração da Nexo Digital.");
+  window.open("https://wa.me/5592991952777?text=" + encodeURIComponent(lines.join("\n")), "_blank");
+}
+
+document.getElementById("products").addEventListener("click", event => {
+  if (event.target.closest(".add")) return;
+  const card = event.target.closest(".product");
+  if (card) openDetails(card);
+});
+
+document.getElementById("filters").addEventListener("click", event => {
+  const button = event.target.closest(".filter");
+  if (!button) return;
+  document.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === button));
+  document.querySelectorAll(".product").forEach(card => {
+    card.style.display = button.dataset.cat === "Todos" || card.dataset.cat === button.dataset.cat ? "flex" : "none";
+  });
+});
+
+document.getElementById("cartitems").addEventListener("click", event => {
+  const button = event.target.closest("button[data-cart-action]");
+  if (!button) return;
+  const name = decodeURIComponent(button.dataset.cartName);
+  if (button.dataset.cartAction === "minus") changeQty(name, -1);
+  if (button.dataset.cartAction === "plus") changeQty(name, 1);
+  if (button.dataset.cartAction === "remove") removeItem(name);
+});
+
+renderCart();
 </script>
 </body></html>
