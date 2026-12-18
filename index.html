@@ -51,6 +51,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 @media(max-width:420px){.hero-content{width:82%;margin-left:5%}.hero-content h1{font-size:clamp(20px,6vw,25px)}.hero-content p{font-size:9px}.hero-content .cta{font-size:8px;padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){.typing-text.is-typing::after{animation:none}.hero-content{transition:none}}
 
+
+.menu-search{max-width:520px;margin:0 auto 26px;position:relative}.menu-search input{width:100%;padding:15px 18px 15px 46px;border:1px solid #dfcfbd;border-radius:30px;background:#fffaf3;color:var(--ink);font:14px Arial,sans-serif;outline:none;box-shadow:0 4px 16px #513a2410}.menu-search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #b58a5222}.menu-search:before{content:"⌕";position:absolute;left:18px;top:8px;font:27px Arial,sans-serif;color:var(--gold)}.no-results{display:none;text-align:center;padding:28px 15px;color:var(--muted);font:14px/1.6 Arial,sans-serif;background:var(--paper);border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -71,6 +73,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </section>
 <section class="section" id="cardapio"><div class="sectionhead"><div class="eyebrow">Nosso cardápio</div><h2>Feitos para encantar</h2><p>Escolha seus favoritos e monte sua encomenda.</p></div>
 <div class="filters" id="filters"><button class="filter active" data-cat="Todos">Todos</button><button class="filter" data-cat="Bolos">Bolos</button><button class="filter" data-cat="Docinhos">Docinhos</button><button class="filter" data-cat="Sobremesas">Sobremesas</button><button class="filter" data-cat="Kits">Kits para festas</button></div>
+<div class="menu-search"><input id="product-search" type="search" placeholder="Buscar bolos, doces, sobremesas..." aria-label="Buscar produtos no cardápio" autocomplete="off"></div>
 <div class="grid" id="products">
 <article class="product" data-cat="Bolos" data-gallery="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80|https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80" alt="Bolo de chocolate"><div class="productinfo"><span class="tag">Bolos</span><h3>Bolo de chocolate</h3><p>Massa fofinha, recheio cremoso e cobertura de chocolate.</p><div class="productbottom"><span class="price">R$ 89,00</span><button class="add" onclick="addItem('Bolo de chocolate',89)">Adicionar</button></div></div></article>
 <article class="product" data-cat="Bolos"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=85" alt="Bolo com frutas"><div class="productinfo"><span class="tag">Bolos</span><h3>Bolo de frutas</h3><p>Delicado, com creme suave e frutas frescas.</p><div class="productbottom"><span class="price">R$ 98,00</span><button class="add" onclick="addItem('Bolo de frutas',98)">Adicionar</button></div></div></article>
@@ -85,7 +88,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <article class="product" data-cat="Docinhos"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=85" alt="Cookies artesanais"><div class="productinfo"><span class="tag">Docinhos</span><h3>Cookies artesanais</h3><p>Caixa com 4 cookies macios com gotas de chocolate.</p><div class="productbottom"><span class="price">R$ 24,00</span><button class="add" onclick="addItem('Cookies artesanais (4 un.)',24)">Adicionar</button></div></div></article>
 <article class="product" data-cat="Sobremesas"><img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=700&q=85" alt="Cheesecake com frutas"><div class="productinfo"><span class="tag">Sobremesas</span><h3>Cheesecake de frutas</h3><p>Base crocante, creme delicado e cobertura de frutas.</p><div class="productbottom"><span class="price">R$ 16,00</span><button class="add" onclick="addItem('Cheesecake de frutas',16)">Adicionar</button></div></div></article>
 <article class="product" data-cat="Sobremesas"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=85" alt="Brownie de chocolate"><div class="productinfo"><span class="tag">Sobremesas</span><h3>Brownie tradicional</h3><p>Porção individual com chocolate intenso.</p><div class="productbottom"><span class="price">R$ 12,00</span><button class="add" onclick="addItem('Brownie tradicional',12)">Adicionar</button></div></div></article>
-</div></section>
+</div><p class="no-results" id="no-results">Não encontramos produtos com esse nome. Tente outra busca. 😊</p></section>
 <section class="about"><div class="eyebrow">Nossa essência</div><h2>Doçura em cada detalhe</h2><p>Cada receita é preparada com atenção aos ingredientes, ao acabamento e aos pequenos detalhes. Esta vitrine é uma demonstração de catálogo digital e pode ser personalizada com a marca, os produtos e as informações reais da sua confeitaria.</p></section>
 </main>
 <footer>Doce & Afeto • Demonstração criada pela Nexo Digital</footer>
@@ -237,14 +240,29 @@ document.getElementById("products").addEventListener("click", event => {
   if (card) openDetails(card);
 });
 
+let activeCategory = "Todos";
+function applyProductFilters() {
+  const query = (document.getElementById("product-search")?.value || "").trim().toLocaleLowerCase("pt-BR");
+  let visible = 0;
+  document.querySelectorAll("#products .product").forEach(card => {
+    const categoryMatch = activeCategory === "Todos" || card.dataset.cat === activeCategory;
+    const searchable = [card.querySelector("h3")?.textContent, card.querySelector(".productinfo p")?.textContent, card.dataset.cat].join(" ").toLocaleLowerCase("pt-BR");
+    const searchMatch = !query || searchable.includes(query);
+    const show = categoryMatch && searchMatch;
+    card.style.display = show ? "flex" : "none";
+    if (show) visible++;
+  });
+  const noResults = document.getElementById("no-results");
+  if (noResults) noResults.style.display = visible ? "none" : "block";
+}
 document.getElementById("filters").addEventListener("click", event => {
   const button = event.target.closest(".filter");
   if (!button) return;
+  activeCategory = button.dataset.cat;
   document.querySelectorAll(".filter").forEach(item => item.classList.toggle("active", item === button));
-  document.querySelectorAll(".product").forEach(card => {
-    card.style.display = button.dataset.cat === "Todos" || card.dataset.cat === button.dataset.cat ? "flex" : "none";
-  });
+  applyProductFilters();
 });
+document.getElementById("product-search").addEventListener("input", applyProductFilters);
 
 document.getElementById("cartitems").addEventListener("click", event => {
   const button = event.target.closest("button[data-cart-action]");
