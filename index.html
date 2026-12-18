@@ -329,12 +329,35 @@ function startHeroTyping() {
 const heroVideo = document.querySelector(".hero-video");
 const heroSection = document.querySelector(".hero");
 if (heroVideo && heroSection) {
+  let heroTextStarted = false;
+  let videoFallbackTimer;
+
   const revealHeroText = () => {
+    if (heroTextStarted) return;
+    heroTextStarted = true;
+    clearTimeout(videoFallbackTimer);
     heroSection.classList.add("video-ready");
     startHeroTyping();
   };
+
+  // Prioriza mostrar o texto junto com o início real da reprodução.
   heroVideo.addEventListener("playing", revealHeroText, { once: true });
-  if (heroVideo.readyState >= 3 && !heroVideo.paused) revealHeroText();
+
+  // Alguns navegadores podem bloquear autoplay ou não emitir "playing".
+  // Nesse caso, não deixa o texto desaparecer indefinidamente.
+  videoFallbackTimer = setTimeout(revealHeroText, 4500);
+
+  // Tenta iniciar a reprodução de forma compatível com autoplay.
+  heroVideo.muted = true;
+  heroVideo.playsInline = true;
+  const playAttempt = heroVideo.play();
+  if (playAttempt && typeof playAttempt.catch === "function") {
+    playAttempt.catch(() => {
+      // O fallback acima revela o texto mesmo se o navegador bloquear o vídeo.
+    });
+  }
+
+  if (!heroVideo.paused && heroVideo.readyState >= 2) revealHeroText();
 }
 renderCart();
 </script>
